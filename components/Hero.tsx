@@ -9,16 +9,16 @@ export default function Hero() {
 
                 {/* Text Section */}
                 <div className="flex flex-1 flex-col items-center text-center lg:items-start lg:text-left lg:translate-x-20">
-                    <h2 className="text-3xl font-bold text-white sm:text-5xl lg:text-7xl">
+                    <h2 className="text-3xl font-normal text-white sm:text-5xl lg:text-7xl">
                         HI, I AM
                     </h2>
 
-                    <h1 className="mt-2 text-6xl font-extrabold text-[#de7b41] sm:text-7xl lg:text-9xl">
+                    <h1 className="mt-2 text-6xl font-bold text-[#de7b41] sm:text-7xl lg:text-9xl">
                         ALEENA
                     </h1>
 
                     <div className="mt-6">
-                        <p className="text-3xl font-extrabold uppercase tracking-[8px] text-transparent [-webkit-text-stroke:2px_#ffffff] lg:text-5xl">
+                        <p className="font-heading text-3xl font-normal uppercase tracking-[8px] text-transparent [-webkit-text-stroke:2px_#ffffff] lg:text-5xl">
                             SOFTWARE DEVELOPER
                         </p>
                     </div>
