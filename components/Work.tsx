@@ -12,6 +12,8 @@ const cards = [
   { title: "Albix", category: "Web Application", image: "/works/albix.png" },
   { title: "Ecovia", category: "Next.js", image: "/works/ecovia.png" },
   { title: "Geo", category: "Dashboard", image: "/works/geoeagle.png" },
+  { title: "Ale", category: "Dashboard", image: "/works/geoeagle.png" },
+
 ];
 
 const HEADING_TEXT = "WORK";

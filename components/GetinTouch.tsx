@@ -1,16 +1,46 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Mail, LucideIcon } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// lucide-react removed brand/logo icons (Twitter, LinkedIn, Instagram, etc.)
+// since they're trademarked — these are simple inline SVGs styled to behave
+// the same way as a lucide icon (accepts className for sizing/color via
+// currentColor + w-*/h-* utilities).
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function XIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M18.9 2H22l-7.6 8.7L23.3 22h-7.1l-5.6-6.9L4.2 22H1l8.1-9.3L.9 2H8.2l5 6.3L18.9 2zm-1.2 18h1.9L6.4 3.9H4.4L17.7 20z" />
+    </svg>
+  );
+}
 
 interface SocialItem {
   label: string;
   href: string;
-  image: string;
+  icon: LucideIcon | ((props: { className?: string }) => JSX.Element);
   desktopStyle: React.CSSProperties;
 }
 
@@ -18,64 +48,49 @@ const SOCIALS: SocialItem[] = [
   {
     label: "LinkedIn",
     href: "https://linkedin.com/in/your-profile",
-    image: "/works/innobiz.png",
+    icon: LinkedInIcon,
     desktopStyle: {
-      top: "6%",
-      right: "6%",
-      width: "18vw",
-      height: "28vw",
-      maxWidth: "340px",
-      maxHeight: "520px",
+      top: "10%",
+      right: "10%",
     },
   },
   {
     label: "Instagram",
     href: "https://instagram.com/your-profile",
-    image: "/works/inst.png",
+    icon: InstagramIcon,
     desktopStyle: {
-      bottom: "5%",
-      left: "6%",
-      width: "14vw",
-      height: "22vw",
-      maxWidth: "320px",
-      maxHeight: "420px",
+      bottom: "10%",
+      left: "10%",
     },
   },
   {
     label: "X",
     href: "https://x.com/your-profile",
-    image: "/works/geoeagle.png",
+    icon: XIcon,
     desktopStyle: {
-      top: "20%",
+      top: "22%",
       left: "58%",
-      width: "10vw",
-      height: "10vw",
-      maxWidth: "180px",
-      maxHeight: "180px",
     },
   },
   {
     label: "Email",
     href: "mailto:hello@example.com",
-    image: "/works/prism.png",
+    icon: Mail,
     desktopStyle: {
-      bottom: "8%",
-      left: "28%",
-      // top:"20%",
-      width: "9vw",
-      height: "9vw",
-      maxWidth: "190px",
-      maxHeight: "190px",
+      bottom: "12%",
+      left: "30%",
     },
   },
 ];
 
-function FloatingImage({
-  image,
+function FloatingIcon({
+  icon: Icon,
+  label,
   href,
   style,
 }: {
-  image: string;
+  icon: LucideIcon | ((props: { className?: string }) => JSX.Element);
+  label: string;
   href: string;
   style: React.CSSProperties;
 }) {
@@ -85,17 +100,10 @@ function FloatingImage({
       target="_blank"
       rel="noreferrer"
       style={style}
-      className="gt-image absolute overflow-hidden cursor-pointer group"
+      aria-label={label}
+      className="gt-image absolute flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur-sm transition duration-500 hover:scale-110 hover:border-white/40 hover:bg-white/10 lg:h-20 lg:w-20"
     >
-      <Image
-        src={image}
-        alt=""
-        fill
-        sizes="(max-width:1200px) 30vw, 20vw"
-        className="object-cover transition duration-700 group-hover:scale-105"
-      />
-
-      <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition duration-500" />
+      <Icon className="h-6 w-6 text-white/80 transition group-hover:text-white lg:h-8 lg:w-8" />
     </a>
   );
 }
@@ -146,7 +154,6 @@ export default function GetInTouchSection({
       className="relative bg-black text-white min-h-screen overflow-hidden"
     >
 
-
       {/* Center Content */}
       <div className="relative z-20 flex items-center justify-center min-h-screen px-6">
 
@@ -159,22 +166,22 @@ export default function GetInTouchSection({
           <h2
             className="
               gt-text
-              mt-8
+              mt-6
               uppercase
               font-light
-              leading-[0.82]
-              text-[54px]
-              sm:text-[82px]
-              md:text-[90px]
-              lg:text-[140px]
-              xl:text-[180px]
+              leading-[0.9]
+              text-[36px]
+              sm:text-[48px]
+              md:text-[56px]
+              lg:text-[72px]
+              xl:text-[84px]
             "
           >
             <span className="block">
               LET'S
             </span>
 
-            <span className="block lg:ml-28">
+            <span className="block lg:ml-16">
               CONNECT
             </span>
           </h2>
@@ -182,46 +189,42 @@ export default function GetInTouchSection({
 
       </div>
 
-      {/* Desktop Floating Images */}
+      {/* Desktop Floating Icons */}
       <div className="hidden lg:block">
         {SOCIALS.map((item) => (
-          <FloatingImage
+          <FloatingIcon
             key={item.label}
-            image={item.image}
+            icon={item.icon}
+            label={item.label}
             href={item.href}
             style={item.desktopStyle}
           />
         ))}
       </div>
 
-      {/* Mobile / Tablet Images */}
+      {/* Mobile / Tablet Icons */}
       <div className="lg:hidden relative z-20 px-6 pb-16">
-        <div className="grid grid-cols-2 gap-5 max-w-md mx-auto">
-          {SOCIALS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
-              className="relative overflow-hidden aspect-[4/5] group"
-            >
-              <Image
-                src={item.image}
-                alt={item.label}
-                fill
-                sizes="50vw"
-                className="object-cover transition duration-700 group-hover:scale-105"
-              />
-
-              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-500" />
-
-              <div className="absolute bottom-3 left-3">
-                <p className="uppercase tracking-[3px] text-[10px] text-white">
+        <div className="grid grid-cols-4 gap-4 max-w-md mx-auto">
+          {SOCIALS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={item.label}
+                className="flex flex-col items-center gap-2 group"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-white/5 transition duration-500 group-hover:border-white/40 group-hover:bg-white/10">
+                  <Icon className="h-5 w-5 text-white/80 group-hover:text-white" />
+                </div>
+                <p className="uppercase tracking-[2px] text-[9px] text-white/60">
                   {item.label}
                 </p>
-              </div>
-            </a>
-          ))}
+              </a>
+            );
+          })}
         </div>
       </div>
 
