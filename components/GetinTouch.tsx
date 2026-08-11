@@ -40,7 +40,7 @@ function XIcon({ className }: { className?: string }) {
 interface SocialItem {
   label: string;
   href: string;
-  icon: LucideIcon | ((props: { className?: string }) => JSX.Element);
+  icon: LucideIcon | ((props: { className?: string }) => React.ReactElement);
   desktopStyle: React.CSSProperties;
 }
 
@@ -89,7 +89,7 @@ function FloatingIcon({
   href,
   style,
 }: {
-  icon: LucideIcon | ((props: { className?: string }) => JSX.Element);
+  icon: LucideIcon | ((props: { className?: string }) => React.ReactElement);
   label: string;
   href: string;
   style: React.CSSProperties;
@@ -178,7 +178,7 @@ export default function GetInTouchSection({
             "
           >
             <span className="block">
-              LET'S
+              LET&apos;S
             </span>
 
             <span className="block lg:ml-16">
