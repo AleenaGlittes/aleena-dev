@@ -138,7 +138,7 @@ export default function TechStackSection() {
       <div className="relative grid grid-cols-1 lg:grid-cols-[560px_1fr] gap-x-16 gap-y-20">
         {/* LEFT — sticky heading, given more room and weight */}
         <div className="stack-heading lg:sticky lg:top-28 h-fit">
-          <p className="uppercase tracking-[6px] text-white/40 text-xs mb-8">Stack</p>
+          <p className="font-heading uppercase tracking-[6px] text-white/40 text-xs mb-8">Stack</p>
           <h2 className="font-heading font-normal text-6xl md:text-7xl lg:text-8xl leading-[1.05] max-w-[10ch]">
             What&apos;s actually in my builds.
           </h2>
@@ -155,7 +155,7 @@ export default function TechStackSection() {
               className="stack-category grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-6 sm:gap-10 py-10 md:py-12"
             >
               <p
-                className={`text-xs font-semibold tracking-[3px] uppercase ${category.accent}`}
+                className={`font-heading text-xs font-semibold tracking-[3px] uppercase ${category.accent}`}
               >
                 {category.label}
               </p>
@@ -170,11 +170,11 @@ export default function TechStackSection() {
                     >
                       <Icon size={26} color={item.color} />
                       <div>
-                        <p className="text-xs font-medium text-white leading-tight">
+                        <p className="font-heading text-xs font-medium text-white leading-tight">
                           {item.name}
                         </p>
                         {item.subtitle && (
-                          <p className="text-[10px] text-white/40 leading-tight mt-0.5">
+                          <p className="font-heading text-[10px] text-white/40 leading-tight mt-0.5">
                             {item.subtitle}
                           </p>
                         )}

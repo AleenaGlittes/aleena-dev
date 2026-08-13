@@ -128,6 +128,7 @@ export default function DiagonalCardSection() {
 
   return (
     <section
+      id="work"
       ref={sectionRef}
       className="relative bg-black overflow-hidden"
       style={{ height: "100vh" }}

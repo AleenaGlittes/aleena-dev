@@ -1,6 +1,15 @@
+"use client";
+
 import Image from "next/image";
 
 export default function Hero() {
+    const handleScroll = () => {
+        const workSection = document.getElementById("work");
+        if (workSection) {
+            workSection.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+
     return (
         <section className="relative min-h-screen overflow-hidden bg-black">
             <div className="absolute inset-0 bg-[#131014]" />
@@ -23,7 +32,10 @@ export default function Hero() {
                         </p>
                     </div>
 
-                    <button className="mt-8 rounded-full border border-[#de7b41] px-8 py-4 text-white transition-all hover:bg-[#de7b41]">
+                    <button
+                        onClick={handleScroll}
+                        className="mt-8 rounded-full border border-[#de7b41] px-8 py-4 text-white transition-all hover:bg-[#de7b41] cursor-pointer"
+                    >
                         VIEW PROJECTS
                     </button>
                 </div>
