@@ -19,10 +19,10 @@ const HEADING_TEXT = "WORK";
 
 // each letter sticks to one corner of the screen (cycles if text is longer than 4 chars)
 const CORNERS = [
-  { x: "-42vw", y: "-40vh" }, // top-left
-  { x: "42vw", y: "-40vh" },  // top-right
-  { x: "-42vw", y: "40vh" },  // bottom-left
-  { x: "42vw", y: "40vh" },   // bottom-right
+  { x: "-38vw", y: "-38vh" }, // top-left
+  { x: "38vw", y: "-38vh" },  // top-right
+  { x: "-38vw", y: "38vh" },  // bottom-left
+  { x: "38vw", y: "38vh" },   // bottom-right
 ];
 
 export default function DiagonalCardSection() {
@@ -166,18 +166,16 @@ export default function DiagonalCardSection() {
         {cards.map((c, i) => (
           <div
             key={c.title}
-            className="relative flex-shrink-0 rounded-[28px] overflow-hidden border border-white/10 bg-zinc-900"
+            className="relative flex-shrink-0 rounded-[20px] md:rounded-[28px] overflow-hidden border border-white/10 bg-zinc-900 w-[85vw] sm:w-[70vw] md:w-[60vw] h-[40vh] sm:h-[50vh] md:h-[65vh]"
             style={{
-              width: "60vw",
               maxWidth: "820px",
-              height: "65vh",
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={c.image}
               alt={c.title}
-              className="absolute inset-0 w-full h-full object-contain"
+              className="absolute inset-0 w-full h-full object-contain p-4 md:p-8 transition-transform duration-500 hover:scale-105"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = "none";
               }}
@@ -190,12 +188,12 @@ export default function DiagonalCardSection() {
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-            <div className="absolute top-6 right-8 text-white/20 text-6xl font-black select-none">
+            <div className="absolute top-4 right-6 md:top-6 md:right-8 text-white/20 text-4xl md:text-6xl font-black select-none">
               {String(i + 1).padStart(2, "0")}
             </div>
-            <div className="absolute bottom-8 left-8 right-8">
-              <p className="uppercase tracking-[4px] text-white/60 text-xs">{c.category}</p>
-              <h3 className="mt-2 text-4xl md:text-5xl font-light text-white">{c.title}</h3>
+            <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8">
+              <p className="uppercase tracking-[3px] md:tracking-[4px] text-white/60 text-[10px] md:text-xs">{c.category}</p>
+              <h3 className="mt-1 md:mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-white">{c.title}</h3>
             </div>
           </div>
         ))}

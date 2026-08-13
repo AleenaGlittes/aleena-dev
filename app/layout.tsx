@@ -12,9 +12,8 @@ const marcellus = Marcellus({
 
 export const metadata: Metadata = {
   title: "ALEENA | Software Developer",
-  description: "2+ years of experience in web development.",
+  description: "2+ years of experience building full stack and mobile applications.",
 };
-
 export default function RootLayout({
   children,
 }: Readonly<{
