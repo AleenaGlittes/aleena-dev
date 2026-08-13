@@ -44,16 +44,16 @@ export default function AboutSection() {
       </div>
 
       {/* Background Typography */}
-      <div className="pointer-events-none absolute right-10 bottom-12 hidden lg:block text-right select-none">
-        <h3 className="text-[7rem] font-normal leading-none text-white">
+      <div className="pointer-events-none absolute right-6 bottom-12 md:right-10 md:bottom-12 text-right select-none">
+        <h3 className="text-[3.5rem] sm:text-[5rem] lg:text-[7rem] font-normal leading-none text-white">
           BUILD
         </h3>
 
-        <h3 className="text-[7rem] font-normal leading-none text-[#de7b41]">
+        <h3 className="text-[3.5rem] sm:text-[5rem] lg:text-[7rem] font-normal leading-none text-[#de7b41]">
           CREATE
         </h3>
 
-        <h3 className="text-[7rem] font-normal leading-none text-zinc-600">
+        <h3 className="text-[3.5rem] sm:text-[5rem] lg:text-[7rem] font-normal leading-none text-zinc-600">
           SCALE
         </h3>
       </div>
